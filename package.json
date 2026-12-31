@@ -10,13 +10,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "build:playtest": "vite build --mode playtest && node scripts/rewrite-playtest.mjs",
-    "playtest:check": "node scripts/check-playtest.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:layout": "playwright test"
+    "test:layout": "playwright test e2e/layout.pw.ts",
+    "test:walkthrough": "playwright test e2e/walkthrough.pw.ts",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run test:layout && npm run test:walkthrough"
   },
   "dependencies": {
     "react": "19.2.6",
