@@ -10,8 +10,6 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "build:playtest": "vite build --mode playtest && node scripts/rewrite-playtest.mjs",
-    "playtest:check": "node scripts/check-playtest.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
