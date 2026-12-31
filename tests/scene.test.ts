@@ -153,6 +153,9 @@ describe("reduced motion", () => {
     expect(still).toContain("season-sunlit");
     expect(still).toContain("forecap");
     expect(still).not.toContain("bill-pale");
+    expect(still).toContain('preserveAspectRatio="xMidYMid meet"');
+    expect(still).toContain("leaf-twig");
+    expect(still).toContain("M34 132");
   });
 
   it("drops the black cap in autumn and winter", () => {

@@ -11,7 +11,6 @@ export default tseslint.config(
       "dev-dist/**",
       "scripts/**",
       "public/**",
-      "playtest/**",
       "test-results/**",
       "playwright-report/**",
     ],
@@ -19,7 +18,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ["src/**/*.{ts,tsx}", "tests/**/*.ts", "e2e/**/*.ts", "playwright.config.ts"],
+    files: ["src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}", "e2e/**/*.ts", "playwright.config.ts"],
     plugins: {
       "react-hooks": reactHooks,
     },
