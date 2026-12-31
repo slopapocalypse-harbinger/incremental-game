@@ -5,11 +5,11 @@ on:
   push:
     branches:
       - main
-      - cursor/birds-rebuild-233d
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # ubuntu-latest is ubuntu-26.04, and Playwright does not support Chromium there.
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -21,17 +21,7 @@ jobs:
         run: corepack enable && corepack prepare pnpm@11.16.0 --activate
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Typecheck
-        run: pnpm typecheck
-      - name: Lint
-        run: pnpm lint
-      - name: Test
-        run: pnpm test
       - name: Install layout browser
         run: pnpm exec playwright install --with-deps chromium
-      - name: Layout
-        run: pnpm test:layout
-      - name: Phone bundle matches a fresh build
-        run: pnpm playtest:check
-        env:
-          PLAYTEST_BRANCH: ${{ github.head_ref || github.ref_name }}
+      - name: Verify
+        run: pnpm verify

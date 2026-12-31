@@ -11,7 +11,6 @@ export default tseslint.config(
       "dev-dist/**",
       "scripts/**",
       "public/**",
-      "playtest/**",
       "test-results/**",
       "playwright-report/**",
     ],

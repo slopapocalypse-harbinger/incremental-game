@@ -182,7 +182,7 @@ export function App() {
 
       <section className="objective" data-testid="objective">
         <h2>{objective.title}</h2>
-        <p className="next-action">{game.won ? objective.detail : objective.next}</p>
+        <p className="next-action">{objective.next}</p>
       </section>
 
       {note ? (

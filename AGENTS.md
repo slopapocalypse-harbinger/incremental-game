@@ -14,9 +14,11 @@ pnpm test
 pnpm lint
 pnpm typecheck
 pnpm test:layout    # Playwright: no document scroll at 390×844 and 412×915
-pnpm build:playtest
-pnpm playtest:check
+pnpm test:walkthrough
+pnpm verify         # typecheck, lint, vitest, layout, and the milestone walkthrough
 ```
+
+`npm run verify` runs the same chain. The walkthrough seeds campaign milestones, opens them at 390 and 412 CSS pixels, fails on console errors, uncaught exceptions, document scroll, or a clipped plan forecast, and writes screenshots under `test-results/walkthrough/`.
 
 ## Map
 
@@ -28,7 +30,6 @@ pnpm playtest:check
 - `e2e/` — Playwright layout checks. They need Chromium (`pnpm exec playwright install chromium`).
 - `src/main.tsx`, `index.html`, `public/` — the shell, manifest, and service worker.
 - `tests/` — Vitest. `campaign.test.ts` is the campaign, saves, and pacing. `policy.ts` is the scripted player.
-- `playtest/` — generated phone bundle. Do not edit it by hand.
 - `docs/DESIGN.md` — the design.
 
 ## Conventions
@@ -54,15 +55,9 @@ To add a piece: draw it next to the others with those tokens, teach `sceneFromSt
 ## Off limits
 
 - Balance, act pacing, and the open questions in `docs/DESIGN.md`.
-- Hand-edited files under `playtest/`.
-- Shipping `playtest/` inside `dist-pages/` or the Pages artifact.
 
-## Playtest and preview
+## Preview
 
-`pnpm build` writes the Pages site to `dist-pages/` with base `/incremental-game/`. That build does not read `playtest/`. The deploy workflow rejects an artifact that contains a `playtest` directory or the playtest CDN URL.
+`pnpm build` writes the Pages site to `dist-pages/` with base `/incremental-game/`. The deploy workflow rejects an artifact that contains a `playtest` directory or the old playtest CDN URL.
 
-`pnpm build:playtest` rebuilds `playtest/` for Tom's phone. `scripts/rewrite-playtest.mjs` points stylesheets and icons at jsDelivr and leaves the script relative, so [htmlpreview](https://htmlpreview.github.io/?https://raw.githubusercontent.com/slopapocalypse-harbinger/incremental-game/cursor/birds-rebuild-233d/playtest/index.html) can run it. The jsDelivr host is the branch you built on (`PLAYTEST_BRANCH` in CI, otherwise the current git branch). Rebuild `playtest/` when that name changes. `pnpm playtest:check` rebuilds and fails if `playtest/` differs. CI runs that check.
-
-`vite build --mode preview` writes only the new game to `dist-pages/next/` with base `/incremental-game/next/`. It is not what Pages publishes today. The `github-pages` environment rejects this branch, so the phone URL above is the live preview.
-
-Remove `playtest/`, `pnpm playtest:check`, and the htmlpreview link before or when this branch merges. The Pages site is `pnpm build` alone.
+`vite build --mode preview` writes only the new game to `dist-pages/next/` with base `/incremental-game/next/`. It is not what Pages publishes today.

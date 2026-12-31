@@ -207,7 +207,7 @@ Tom reads this on a phone. The layout is a column.
 - Sticky header: act, season name, time remaining, and that season's multipliers for seeds, twigs, and knowledge. Launches are not on that line. The World tab shows the season quip. The weather sentence, the route bonus, and the morale note sit behind More. Pause and settings are at least 44px.
 - Resource grid, two columns. Every chip is a button. The cap breakdown opens as a sheet. Nothing important is hover-only. Desktop uses the same button.
 - The objective and its next action stay on screen.
-- One panel at a time: Flock, Plans, Study, World, Log. Tabs that are not relevant yet stay visible and locked. The tab bar sits in the safe area. Targets are at least 44px, labels are words, and the active tab is not communicated by color alone.
+- One panel at a time: Flock, Plans, Study, World, Log. Locked tabs, roles, research, and other UI stay hidden until they unlock. The tab bar sits in the safe area. Targets are at least 44px, labels are words, and the active tab is not communicated by color alone.
 - On a phone (390×844 and 412×915 CSS pixels) the page itself does not scroll. Header, stores, the Now card, and the first plan or role sit above the tab bar. Later lists scroll inside the panel. Body copy stays at least 14px. Desktop keeps the three-column layout.
 - Plans start with one tap. The reason a plan is disabled is on the card, not behind a second selection.
 - Events, migration, import review, and settings are sheets, not tooltips.

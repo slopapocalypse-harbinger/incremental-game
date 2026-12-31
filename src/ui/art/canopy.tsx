@@ -26,15 +26,17 @@ function perchSlot(index: number, total: number): number {
   if (total <= 1) return 300;
   return 148 + (index * 410) / (total - 1);
 }
-/** High twigs, clear of the perch line, so a leaf never sits on a bird's back. */
+/** Leaves sit on twigs that rise from the perch branch, clear of the birds. */
 const LEAF_SLOTS = [
-  [34, 46],
-  [72, 38],
-  [108, 52],
-  [548, 42],
-  [592, 54],
-  [626, 36],
+  [34, 92],
+  [72, 84],
+  [108, 96],
+  [548, 88],
+  [592, 98],
+  [626, 82],
 ];
+const BRANCH_Y = 132;
+const SEED_HEAD_Y = 100;
 const STAR_SLOTS = [
   [48, 28],
   [120, 16],
@@ -100,7 +102,7 @@ export function LivingScene({
       viewBox="0 0 640 168"
       role="img"
       aria-label={sceneCaption(model)}
-      preserveAspectRatio={layout === "strip" ? "xMidYMax slice" : "xMidYMid meet"}
+      preserveAspectRatio="xMidYMid meet"
     >
       <defs>
         <linearGradient id={skyId} x1="0" y1="0" x2="0" y2="1">
@@ -135,21 +137,27 @@ export function LivingScene({
       <path className="branch-line" d="M8 136 C 120 122, 250 146, 400 128 S 580 138, 636 122" />
       {Array.from({ length: model.leaves }, (_, index) => {
         const slot = LEAF_SLOTS[index % LEAF_SLOTS.length];
+        const x = slot[0] ?? 40;
+        const y = slot[1] ?? 90;
         return (
-          <Leaf
-            key={`leaf-${index}`}
-            x={slot[0]}
-            y={slot[1]}
-            motion={motion}
-            delay={index * 0.35}
-          />
+          <g key={`leaf-${index}`}>
+            <path
+              className="leaf-twig"
+              d={`M${x} ${BRANCH_Y} Q ${x + (index % 2 === 0 ? 10 : -10)} ${(y + BRANCH_Y) / 2} ${x} ${y + 10}`}
+              fill="none"
+              stroke="var(--bark)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <Leaf x={x} y={y} motion={motion} delay={index * 0.35} />
+          </g>
         );
       })}
       {Array.from({ length: model.seedHeads }, (_, index) => (
         <SeedHead
           key={`head-${index}`}
           x={28 + index * 26}
-          y={78}
+          y={SEED_HEAD_Y}
           lean={lean}
           closed={closed}
           motion={motion}

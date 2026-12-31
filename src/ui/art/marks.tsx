@@ -20,8 +20,15 @@ export function Goldfinch({
   pose?: Pose;
   plumage?: Plumage;
 }) {
-  if (pose === "fly") return <Flyer sex={sex} plumage={plumage} />;
-  return <Perched sex={sex} feeding={pose === "feed"} plumage={plumage} />;
+  return (
+    <g className="goldfinch">
+      {pose === "fly" ? (
+        <Flyer sex={sex} plumage={plumage} />
+      ) : (
+        <Perched sex={sex} feeding={pose === "feed"} plumage={plumage} />
+      )}
+    </g>
+  );
 }
 
 function palette(sex: Sex, plumage: Plumage) {
@@ -156,7 +163,7 @@ export function SeedHead({
             repeatCount="indefinite"
           />
         ) : null}
-        <path d="M0 0 V34" stroke="var(--leaf-deep)" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M0 0 V36" stroke="var(--leaf-deep)" strokeWidth="1.6" strokeLinecap="round" />
         <ellipse cx="0" cy="-2" rx={closed ? 4 : 9} ry={closed ? 7 : 6} fill="var(--seed)" />
         {closed ? null : (
           <g>
