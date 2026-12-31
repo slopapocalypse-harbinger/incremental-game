@@ -21,16 +21,10 @@ jobs:
         run: corepack enable && corepack prepare pnpm@11.16.0 --activate
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Typecheck
-        run: pnpm typecheck
-      - name: Lint
-        run: pnpm lint
-      - name: Test
-        run: pnpm test
       - name: Install layout browser
         run: pnpm exec playwright install --with-deps chromium
-      - name: Layout
-        run: pnpm test:layout
+      - name: Verify
+        run: pnpm verify
       - name: Phone bundle matches a fresh build
         run: pnpm playtest:check
         env:

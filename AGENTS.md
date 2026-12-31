@@ -14,9 +14,13 @@ pnpm test
 pnpm lint
 pnpm typecheck
 pnpm test:layout    # Playwright: no document scroll at 390×844 and 412×915
+pnpm test:walkthrough
+pnpm verify         # typecheck, lint, vitest, layout, and the milestone walkthrough
 pnpm build:playtest
 pnpm playtest:check
 ```
+
+`npm run verify` runs the same chain. The walkthrough seeds campaign milestones, opens them at 390 and 412 CSS pixels, fails on console errors, uncaught exceptions, document scroll, or a clipped plan forecast, and writes screenshots under `test-results/walkthrough/`.
 
 ## Map
 
