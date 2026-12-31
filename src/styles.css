@@ -267,7 +267,7 @@ p {
 .chip-value small,
 .chip-cap {
   color: var(--ink-soft);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
 }
 
 .chip-value small {
@@ -1177,7 +1177,7 @@ p {
   }
 
   .season-line {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     gap: 2px 8px;
   }
 
@@ -1286,8 +1286,7 @@ p {
     margin-bottom: 0;
   }
 
-  .role-copy p,
-  .card .summary {
+  .role-copy p {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -1295,7 +1294,8 @@ p {
   }
 
   .card .summary {
-    -webkit-line-clamp: 3;
+    display: block;
+    overflow: visible;
   }
 
   .permanence,
@@ -1398,6 +1398,10 @@ html[data-tab-hidden="true"] .burst {
     grid-column: auto;
     justify-content: flex-end;
     max-width: 420px;
+  }
+
+  .living-scene.strip {
+    height: 140px;
   }
 
   .resources {
