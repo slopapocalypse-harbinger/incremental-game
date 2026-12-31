@@ -33,7 +33,7 @@ const CHIPS: Record<string, string> = {
   scan: "Building · 0/4",
   seedfall: "Boost · 75s",
   treaty: "Boost · 90s",
-  brood: "Instant",
+  brood: "Timed · 30s",
   murmur: "Finale",
 };
 

@@ -1255,8 +1255,10 @@ export function planChip(state: GameState, id: string): string {
       return `Boost · ${BOOST_SECONDS.seedfall}s`;
     case "treaty":
       return `Boost · ${BOOST_SECONDS.tailwind}s`;
-    case "brood":
-      return "Instant";
+    case "brood": {
+      const seconds = projectById("brood")?.duration(state) ?? 0;
+      return seconds > 0 ? `Timed · ${seconds}s` : "Timed";
+    }
     case "murmur":
       return "Finale";
     default:
@@ -1308,7 +1310,7 @@ export function projectForecast(state: GameState, id: string): string {
       const delta = afterRates[key] - beforeRates[key];
       if (Math.abs(delta) < 0.0005) continue;
       const unit = key === "population" ? "birds" : key;
-      parts.push(`passive ${signedRate(delta)} ${unit}/s`);
+      parts.push(`${signedRate(delta)} ${unit}/s`);
     }
   }
   const boost = boostClause(id);
