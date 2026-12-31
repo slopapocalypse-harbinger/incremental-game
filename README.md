@@ -1,28 +1,32 @@
 # Birds vs. Everything
 
-A finite, strategic incremental game about guiding a flock from one sunlit
-canopy to a galaxy-wide living network.
+A field notebook about a flock that learns to leave. Staff the birds, spend the stores, and decide what the route is for.
 
-## Play online
+The design, including the critique of the previous game and the pacing targets, is in [docs/DESIGN.md](docs/DESIGN.md).
 
-[Play Birds vs. Everything](https://slopapocalypse-harbinger.github.io/incremental-game/)
+## Play
 
-The GitHub Pages version is built and deployed automatically whenever changes
-land on `main`.
+[Birds vs. Everything](https://slopapocalypse-harbinger.github.io/incremental-game/)
 
-## Play locally
+## Run locally
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-The game runs at `http://localhost:3000`. Progress is saved locally in the
-browser and can also be exported from the settings drawer.
+The dev server opens at `http://localhost:5173/`. Progress is stored in this browser under `bve.campaign`.
 
-## Design
+```bash
+pnpm test
+pnpm typecheck
+pnpm lint
+pnpm build
+pnpm verify
+```
 
-The simulation favors staffing choices, resource chains, timed commitments,
-long-term doctrines, and legible consequences over repetitive clicking. The
-central Living Atlas changes with every era so progress is visible as well as
-numerical.
+`pnpm build` writes the Pages site to `dist-pages/`.
+
+## Saves
+
+Older browser saves are deleted on startup and are not imported. Export from the notebook before you clear browser data; import asks you to confirm before it replaces the run.

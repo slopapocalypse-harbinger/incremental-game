@@ -1,10 +1,10 @@
+# Deploys from main only. The github-pages environment rejects other branches.
 name: Deploy GitHub Pages
 
 on:
   push:
     branches:
       - main
-      - agent/modern-incremental-game-overhaul
   workflow_dispatch:
 
 permissions:
@@ -17,8 +17,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  verify:
+    # ubuntu-latest is ubuntu-26.04, and Playwright does not support Chromium there.
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -26,13 +27,44 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 22
-          package-manager-cache: false
       - name: Enable pnpm
-        run: corepack enable
+        run: corepack enable && corepack prepare pnpm@11.16.0 --activate
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Build static game
-        run: pnpm build:pages
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Lint
+        run: pnpm lint
+      - name: Test
+        run: pnpm test
+
+  build:
+    # ubuntu-latest is ubuntu-26.04, and Playwright does not support Chromium there.
+    runs-on: ubuntu-24.04
+    needs: verify
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Enable pnpm
+        run: corepack enable && corepack prepare pnpm@11.16.0 --activate
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build release site
+        run: pnpm build
+      - name: Keep the phone bundle out of Pages
+        run: |
+          if [ -d dist-pages/playtest ]; then
+            echo "dist-pages/playtest must not be published"
+            exit 1
+          fi
+          if grep -R -q "cdn.jsdelivr.net/gh/slopapocalypse-harbinger/incremental-game" dist-pages; then
+            echo "playtest CDN URLs must not be published"
+            exit 1
+          fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
       - name: Upload site artifact
@@ -44,7 +76,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    # ubuntu-latest is ubuntu-26.04, and Playwright does not support Chromium there.
+    runs-on: ubuntu-24.04
     needs: build
     steps:
       - name: Deploy to GitHub Pages
